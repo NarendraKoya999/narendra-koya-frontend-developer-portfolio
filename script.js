@@ -1,4 +1,3 @@
-
 (function () {
   'use strict';
 
@@ -71,12 +70,17 @@
   // 3. MOBILE NAVIGATION
   // ========================================
 
-  function closeMenu() {
+  function closeMenu(returnFocus) {
     if (!siteNav || !menuToggle) return;
+    if (!siteNav.classList.contains('is-open')) return;
 
     siteNav.classList.remove('is-open');
     menuToggle.setAttribute('aria-expanded', 'false');
     menuToggle.setAttribute('aria-label', 'Open navigation');
+
+    if (returnFocus) {
+      menuToggle.focus();
+    }
   }
 
   if (menuToggle && siteNav) {
@@ -84,7 +88,6 @@
       const isOpen = siteNav.classList.toggle('is-open');
 
       menuToggle.setAttribute('aria-expanded', String(isOpen));
-
       menuToggle.setAttribute(
         'aria-label',
         isOpen ? 'Close navigation' : 'Open navigation'
@@ -92,12 +95,14 @@
     });
 
     siteNav.querySelectorAll('a').forEach(function (link) {
-      link.addEventListener('click', closeMenu);
+      link.addEventListener('click', function () {
+        closeMenu(false);
+      });
     });
 
     document.addEventListener('keydown', function (event) {
       if (event.key === 'Escape') {
-        closeMenu();
+        closeMenu(true);
       }
     });
 
@@ -106,13 +111,13 @@
         !siteNav.contains(event.target) &&
         !menuToggle.contains(event.target)
       ) {
-        closeMenu();
+        closeMenu(false);
       }
     });
 
     window.addEventListener('resize', function () {
       if (window.innerWidth > 760) {
-        closeMenu();
+        closeMenu(false);
       }
     });
   }
@@ -143,7 +148,6 @@
   );
 
   window.addEventListener('resize', updateScrollProgress);
-
   updateScrollProgress();
 
   // ========================================
@@ -160,9 +164,7 @@
 
   const reducedMotion =
     window.matchMedia &&
-    window.matchMedia(
-      '(prefers-reduced-motion: reduce)'
-    ).matches;
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // ========================================
   // 7. REVEAL ANIMATIONS
@@ -209,14 +211,13 @@
           behavior: reducedMotion ? 'auto' : 'smooth'
         });
 
-        closeMenu();
+        closeMenu(false);
 
         if (history.replaceState) {
           history.replaceState(
             null,
             '',
-            window.location.pathname +
-            window.location.search
+            window.location.pathname + window.location.search
           );
         }
       });
@@ -236,9 +237,7 @@
   if ('IntersectionObserver' in window && navLinks.length) {
     const sections = navLinks
       .map(function (link) {
-        return document.querySelector(
-          link.getAttribute('href')
-        );
+        return document.querySelector(link.getAttribute('href'));
       })
       .filter(Boolean);
 
@@ -249,8 +248,7 @@
 
           navLinks.forEach(function (link) {
             const active =
-              link.getAttribute('href') ===
-              '#' + entry.target.id;
+              link.getAttribute('href') === '#' + entry.target.id;
 
             link.classList.toggle('is-active', active);
 
@@ -295,13 +293,13 @@
     // Consent remains unset if storage is unavailable.
   }
 
-  function openConsent() {
+  function openConsent(shouldFocus) {
     if (!consentBox) return;
 
-    previousFocus = document.activeElement;
+    previousFocus = shouldFocus ? document.activeElement : null;
     consentBox.hidden = false;
 
-    if (acceptBtn) {
+    if (shouldFocus && acceptBtn) {
       acceptBtn.focus();
     }
   }
@@ -343,8 +341,9 @@
     closeConsent();
   }
 
+  // Show non-intrusively on first visit without hijacking focus.
   if (consentBox && !consentChoice) {
-    openConsent();
+    openConsent(false);
   }
 
   if (acceptBtn) {
@@ -360,34 +359,15 @@
   }
 
   if (cookieSettings) {
-    cookieSettings.addEventListener('click', openConsent);
+    cookieSettings.addEventListener('click', function () {
+      openConsent(true);
+    });
   }
 
-  // Keep focus inside the consent dialog while open.
   if (consentBox) {
     consentBox.addEventListener('keydown', function (event) {
-      if (event.key !== 'Tab') return;
-
-      const buttons = Array.prototype.slice.call(
-        consentBox.querySelectorAll(
-          'button:not([disabled])'
-        )
-      );
-
-      if (!buttons.length) return;
-
-      const first = buttons[0];
-      const last = buttons[buttons.length - 1];
-
-      if (event.shiftKey && document.activeElement === first) {
-        event.preventDefault();
-        last.focus();
-      } else if (
-        !event.shiftKey &&
-        document.activeElement === last
-      ) {
-        event.preventDefault();
-        first.focus();
+      if (event.key === 'Escape' && consentChoice) {
+        closeConsent();
       }
     });
   }
@@ -397,7 +377,6 @@
   // ========================================
 
   function trackEvent(eventName, parameters) {
-    // Respect the current consent choice.
     if (consentChoice !== 'granted') {
       return;
     }
@@ -419,7 +398,6 @@
         const href = link.getAttribute('href') || '';
         const normalizedHref = href.toLowerCase();
 
-        // Resume click
         if (
           normalizedHref.endsWith('.pdf') ||
           normalizedHref.includes('.pdf?')
@@ -428,20 +406,16 @@
             link_type: 'resume',
             file_name: 'Narendra_Koya_Frontend_Developer_Resume.pdf'
           });
-
           return;
         }
 
-        // Contact email
         if (normalizedHref.startsWith('mailto:')) {
           trackEvent('contact_click', {
             contact_method: 'email'
           });
-
           return;
         }
 
-        // GitHub links
         if (normalizedHref.includes('github.com/')) {
           const isProfile =
             normalizedHref.replace(/\/$/, '') ===
@@ -449,28 +423,18 @@
 
           trackEvent(
             isProfile ? 'github_click' : 'repository_click',
-            {
-              link_url: href
-            }
+            { link_url: href }
           );
-
           return;
         }
 
-        // LinkedIn
-        if (
-          normalizedHref.includes(
-            'linkedin.com/in/narendra-koya'
-          )
-        ) {
+        if (normalizedHref.includes('linkedin.com/in/narendra-koya')) {
           trackEvent('linkedin_click', {
             link_type: 'linkedin'
           });
-
           return;
         }
 
-        // Selected projects
         if (
           normalizedHref.includes('mryoda.com') ||
           normalizedHref.includes('testgo.com')
@@ -485,9 +449,4 @@
       });
     }
   );
-
-  // ========================================
-  // END
-  // ========================================
-
 })();
