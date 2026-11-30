@@ -200,7 +200,7 @@ button {
   color: var(--ink);
 }
 
-.site-nav > a.is-active:not(.nav-contact) {
+.site-nav > a.is-active {
   text-decoration: underline;
   text-decoration-color: var(--accent-strong);
   text-decoration-thickness: 2px;
@@ -1175,6 +1175,8 @@ h2 {
   letter-spacing: 0.08em;
 }
 
+.community-window-footer:focus-visible { outline-offset: -4px; }
+
 .community-side-label {
   position: absolute;
   left: 12px;
@@ -1231,7 +1233,7 @@ h2 {
   gap: 2px;
 }
 
-.contact-section a:focus-visible {
+.contact-section :is(a, button):focus-visible {
   outline-color: #22291d;
 }
 
@@ -1254,6 +1256,28 @@ h2 {
 .contact-email:hover span[aria-hidden="true"] {
   transform: translate(3px, -3px);
 }
+
+.email-options {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 18px;
+}
+.email-options a,
+.email-options button {
+  padding: 8px 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+.copy-status { margin: 0; font-size: 13px; }
+.copy-status:empty { display: none; }
 
 .social-links {
   display: flex;
@@ -1308,7 +1332,7 @@ h2 {
 }
 
 /* Reveal animation only hides content when JS is running */
-.js .reveal {
+.reveal-ready .reveal {
   opacity: 0;
   transform: translateY(18px);
   transition:
@@ -1316,7 +1340,8 @@ h2 {
     transform 0.65s ease;
 }
 
-.js .reveal.is-visible {
+.reveal-ready .reveal.is-visible,
+.reveal-ready .reveal:focus-within {
   opacity: 1;
   transform: translateY(0);
 }
@@ -1341,10 +1366,9 @@ button:focus-visible {
 ======================================== */
 
 .consent {
-  position: fixed;
-  left: 16px;
-  right: 16px;
-  bottom: 16px;
+  position: sticky;
+  bottom: max(16px, env(safe-area-inset-bottom));
+  margin: 16px;
   z-index: 900;
   max-width: 520px;
   display: flex;
@@ -1514,7 +1538,7 @@ button:focus-visible {
     font-size: 13px;
   }
 
-  .menu-toggle {
+  .js .menu-toggle {
     display: grid;
     margin-left: auto;
   }
@@ -1522,7 +1546,11 @@ button:focus-visible {
   .site-nav {
     display: none;
     position: absolute;
-    top: 68px;
+    top: 100%;
+    max-height: calc(100vh - 70px);
+    max-height: calc(100dvh - 70px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
     left: 12px;
     right: 12px;
     padding: 16px;
@@ -1535,10 +1563,27 @@ button:focus-visible {
     gap: 3px;
   }
 
+  .site-header:has(.site-nav.is-open) { z-index: 950; }
+
+  html:not(.js) .site-header { position: static; }
+  html:not(.js) .nav-wrap { flex-wrap: wrap; gap: 6px; padding-block: 10px; }
+  html:not(.js) .site-nav {
+    position: static;
+    display: flex;
+    flex-flow: row wrap;
+    width: 100%;
+    max-height: none;
+    padding: 0;
+    border: 0;
+    box-shadow: none;
+    background: transparent;
+  }
+
   .site-nav.is-open {
     display: flex;
   }
 
+  .site-nav > * { flex-shrink: 0; }
   .site-nav > a {
     padding: 12px;
   }
@@ -1858,8 +1903,11 @@ button:focus-visible {
     transition-duration: 0.01ms !important;
   }
 
-  .js .reveal {
+  .reveal-ready .reveal {
     opacity: 1;
     transform: none;
   }
 }
+
+
+html:not(.js) :is(#theme-toggle, #cookie-settings) { display: none; }

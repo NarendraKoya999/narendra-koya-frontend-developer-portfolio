@@ -20,7 +20,7 @@ This site showcases my experience as a frontend developer (React, Next.js, TypeS
   - Visible focus styles and keyboard support (Esc closes the mobile menu)
   - Respects `prefers-reduced-motion`
 - **Scroll experience** — scroll progress bar, reveal-on-scroll animations (IntersectionObserver) and scroll-spy navigation highlighting.
-- **Progressive enhancement** — content stays visible with JavaScript disabled; only the theme toggle and mobile menu need JS.
+- **Progressive enhancement** — content stays visible with JavaScript disabled; navigation and contact links remain usable if scripts fail to load.
 - **SEO & sharing** — meta description, canonical URL, Open Graph and Twitter Card tags, and JSON-LD `Person` structured data.
 - **Privacy-friendly analytics** — Google Analytics 4 with **Consent Mode**; analytics storage stays denied until the visitor clicks *Accept*.
 - **Lazy-loaded images** with graceful fallback if an image fails to load.
@@ -39,15 +39,15 @@ This site showcases my experience as a frontend developer (React, Next.js, TypeS
 ## Project Structure
 
 ```
-Portfolio-Website/
+narendra-koya-frontend-developer-portfolio/
 ├── index.html                                  # Page markup, SEO meta, structured data
 ├── style.css                                   # Styles, theming, responsive rules
 ├── script.js                                   # Theme, nav, scroll effects, consent logic
-├── og-image.png                                # Social sharing preview (1200×627)
+├── og-image.png                                # Social sharing preview (1734×907)
 ├── Narendra_Koya_Frontend_Developer_Resume.pdf # Downloadable resume
 └── assets/
-    ├── mryoda.png                              # Project screenshot
-    └── labsquire.png                           # Project screenshot
+    ├── mryoda.webp                              # Project screenshot
+    └── labsquire.webp                           # Project screenshot
 ```
 
 ## Sections
@@ -64,8 +64,8 @@ No installation is required.
 
 ```bash
 # Clone the repository
-git clone https://github.com/NarendraKoya999/Portfolio-Website.git
-cd Portfolio-Website
+git clone https://github.com/NarendraKoya999/narendra-koya-frontend-developer-portfolio.git
+cd narendra-koya-frontend-developer-portfolio
 ```
 
 Then either open `index.html` directly in your browser, or serve it locally:

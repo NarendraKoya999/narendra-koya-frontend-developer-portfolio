@@ -28,8 +28,8 @@
   <meta property="og:url" content="https://narendrakoya999.github.io/narendra-koya-frontend-developer-portfolio/">
   <meta property="og:image"
     content="https://narendrakoya999.github.io/narendra-koya-frontend-developer-portfolio/og-image.png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="627">
+  <meta property="og:image:width" content="1734">
+  <meta property="og:image:height" content="907">
   <meta property="og:image:alt" content="Narendra Koya Frontend Developer Portfolio">
 
   <!-- Twitter / X -->
@@ -54,7 +54,6 @@
     } catch (e) {
       document.documentElement.dataset.theme = 'light';
     }
-    document.documentElement.classList.add('js');
   </script>
 
   <!-- Google Fonts -->
@@ -184,7 +183,7 @@
     </div>
   </header>
 
-  <main id="main">
+  <main id="main" tabindex="-1">
     <!-- HERO -->
     <section class="hero shell section-pad" id="about" aria-labelledby="hero-title">
       <div class="hero-copy reveal">
@@ -211,8 +210,8 @@
           <a class="button button-primary" href="#experience">
             View experience <span aria-hidden="true">↓</span>
           </a>
-          <a class="button button-quiet" href="mailto:narendra.koya.in@gmail.com">
-            Get in touch <span aria-hidden="true">↗</span>
+          <a class="button button-quiet" href="#contact">
+            Get in touch <span aria-hidden="true">↓</span>
           </a>
           <a class="button button-quiet" href="Narendra_Koya_Frontend_Developer_Resume.pdf" download>
             Resume (PDF) <span aria-hidden="true">↓</span>
@@ -325,7 +324,7 @@
         <div class="nested-projects">
           <article class="nested-project">
             <div class="project-art">
-              <img src="assets/mryoda.webp" alt="Mr Yoda home page: Today's report. Tomorrow's risk." width="1276"
+              <img src="assets/mryoda.webp" alt="Mr Yoda home page: Today's report. Tomorrow's risk." width="1260"
                 height="549" loading="lazy" decoding="async" onerror="this.classList.add('is-missing')">
             </div>
             <div class="nested-project-content">
@@ -353,7 +352,7 @@
           <article class="nested-project">
             <div class="project-art">
               <img src="assets/labsquire.webp" alt="Labsquire healthcare web application interface built with Vue.js"
-                width="1276" height="549" loading="lazy" decoding="async" onerror="this.classList.add('is-missing')">
+                width="1251" height="537" loading="lazy" decoding="async" onerror="this.classList.add('is-missing')">
             </div>
             <div class="nested-project-content">
               <div class="project-meta">
@@ -609,24 +608,26 @@
           </a>
         </div>
 
-        <div class="community-art" aria-hidden="true">
-          <div class="community-star">✳</div>
+        <div class="community-art">
+          <div class="community-star" aria-hidden="true">✳</div>
           <div class="community-window">
-            <div class="community-window-bar">
+            <div class="community-window-bar" aria-hidden="true">
               <i></i><i></i><i></i>
               <span>frontend-practice.md</span>
             </div>
-            <div class="community-code">
+            <div class="community-code" aria-hidden="true">
               <span># Build by doing</span>
               <b>01.</b><i></i><i class="short"></i>
               <b>02.</b><i></i><i class="medium"></i>
               <b>03.</b><i class="short"></i><i></i>
             </div>
-            <div class="community-window-footer">
-              OPEN SOURCE <span>↗</span>
-            </div>
+            <a class="community-window-footer"
+              href="https://github.com/NarendraKoya999/Frontend-Machine-Coding-Interview-Questions" target="_blank"
+              rel="noopener noreferrer" aria-label="Open source interview practice repository (opens in new tab)">
+              OPEN SOURCE <span aria-hidden="true">↗</span>
+            </a>
           </div>
-          <span class="community-side-label">
+          <span class="community-side-label" aria-hidden="true">
             COMMUNITY / CRAFT / CURIOSITY
           </span>
         </div>
@@ -655,9 +656,15 @@
           </p>
           <div class="contact-methods">
             <a class="contact-email" href="mailto:narendra.koya.in@gmail.com">
-              narendra.koya.in@gmail.com
+              <span id="email-address">narendra.koya.in@gmail.com</span>
               <span aria-hidden="true">↗</span>
             </a>
+            <div class="email-options">
+              <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=narendra.koya.in%40gmail.com"
+                target="_blank" rel="noopener noreferrer">Open in Gmail <span aria-hidden="true">↗</span></a>
+              <button id="copy-email" type="button" hidden>Copy email address</button>
+            </div>
+            <p class="copy-status" id="copy-status" role="status"></p>
           </div>
           <div class="social-links">
             <a href="https://www.linkedin.com/in/narendra-koya/" target="_blank" rel="noopener noreferrer">
@@ -704,9 +711,7 @@
 
   <noscript>
     <p class="noscript-note">
-      JavaScript is disabled. All key portfolio content remains
-      available; only the theme toggle and mobile navigation
-      require JavaScript.
+      JavaScript is disabled. You can still browse the sections, download the resume and use the email links.
     </p>
   </noscript>
 </body>

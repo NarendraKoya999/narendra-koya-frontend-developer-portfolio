@@ -115,6 +115,12 @@
       }
     });
 
+    document.addEventListener('focusin', function (event) {
+      if (!siteNav.contains(event.target) && !menuToggle.contains(event.target)) {
+        closeMenu(false);
+      }
+    });
+
     window.addEventListener('resize', function () {
       if (window.innerWidth > 760) {
         closeMenu(false);
@@ -183,7 +189,7 @@
         });
       },
       {
-        threshold: 0.12,
+        threshold: 0,
         rootMargin: '0px 0px -32px 0px'
       }
     );
@@ -191,6 +197,7 @@
     revealItems.forEach(function (item) {
       observer.observe(item);
     });
+    root.classList.add('reveal-ready');
   } else {
     revealItems.forEach(function (item) {
       item.classList.add('is-visible');
@@ -206,6 +213,7 @@
       link.addEventListener('click', function (event) {
         event.preventDefault();
 
+        document.querySelector('.brand').focus({ preventScroll: true });
         window.scrollTo({
           top: 0,
           behavior: reducedMotion ? 'auto' : 'smooth'
@@ -228,48 +236,29 @@
   // 9. SCROLL-SPY NAVIGATION
   // ========================================
 
-  const navLinks = Array.prototype.slice.call(
-    document.querySelectorAll(
-      '.site-nav > a[href^="#"]:not(.nav-contact)'
-    )
-  );
+  const sectionLinks = Array.from(siteNav.querySelectorAll('a[href^="#"]'));
+  const sections = sectionLinks.map(link => document.getElementById(link.hash.slice(1)));
+  let currentSection = null;
 
-  if ('IntersectionObserver' in window && navLinks.length) {
-    const sections = navLinks
-      .map(function (link) {
-        return document.querySelector(link.getAttribute('href'));
-      })
-      .filter(Boolean);
-
-    const spy = new IntersectionObserver(
-      function (entries) {
-        entries.forEach(function (entry) {
-          if (!entry.isIntersecting) return;
-
-          navLinks.forEach(function (link) {
-            const active =
-              link.getAttribute('href') === '#' + entry.target.id;
-
-            link.classList.toggle('is-active', active);
-
-            if (active) {
-              link.setAttribute('aria-current', 'true');
-            } else {
-              link.removeAttribute('aria-current');
-            }
-          });
-        });
-      },
-      {
-        rootMargin: '-45% 0px -50% 0px',
-        threshold: 0
-      }
-    );
-
-    sections.forEach(function (section) {
-      spy.observe(section);
+  function updateActiveSection() {
+    const atEnd = Math.ceil(window.scrollY + window.innerHeight) >= root.scrollHeight;
+    const marker = Math.max(96, window.innerHeight * 0.22);
+    const active = atEnd ? sections[sections.length - 1] :
+      sections.filter(section => section.getBoundingClientRect().top <= marker).pop() || sections[0];
+    if (active === currentSection) return;
+    currentSection = active;
+    sectionLinks.forEach(function (link) {
+      const selected = link.hash === '#' + active.id;
+      link.classList.toggle('is-active', selected);
+      if (selected) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
     });
   }
+
+  window.addEventListener('scroll', updateActiveSection, { passive: true });
+  window.addEventListener('resize', updateActiveSection);
+  window.addEventListener('pageshow', updateActiveSection);
+  updateActiveSection();
 
   // ========================================
   // 10. ANALYTICS CONSENT MANAGEMENT
@@ -372,6 +361,25 @@
     });
   }
 
+  const copyEmail = document.getElementById('copy-email');
+  const emailAddress = document.getElementById('email-address');
+  const copyStatus = document.getElementById('copy-status');
+  copyEmail.addEventListener('click', async function () {
+    try {
+      await navigator.clipboard.writeText(emailAddress.textContent.trim());
+      copyStatus.textContent = 'Email address copied.';
+    } catch {
+      const range = document.createRange();
+      range.selectNodeContents(emailAddress);
+      const selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      copyStatus.textContent = 'Email address selected. Use your device’s Copy command.';
+    }
+  });
+  copyEmail.hidden = false;
+  root.classList.add('js');
+
   // ========================================
   // 11. GA4 CUSTOM EVENT TRACKING
   // ========================================
@@ -409,7 +417,7 @@
           return;
         }
 
-        if (normalizedHref.startsWith('mailto:')) {
+        if (normalizedHref.startsWith('mailto:') || normalizedHref.startsWith('https://mail.google.com/')) {
           trackEvent('contact_click', {
             contact_method: 'email'
           });
