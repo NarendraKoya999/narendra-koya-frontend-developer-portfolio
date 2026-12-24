@@ -162,6 +162,7 @@
       <nav class="site-nav" id="site-nav" aria-label="Main navigation">
         <a href="#about">About</a>
         <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
         <a href="#skills">Toolkit</a>
         <a href="#community">Community</a>
         <a class="nav-contact" href="#contact">
@@ -470,6 +471,68 @@
           </div>
         </article>
       </div>
+    </section>
+
+    <!-- INDEPENDENT PROJECTS -->
+    <section class="section shell section-pad independent-work" id="projects" aria-labelledby="projects-title">
+      <div class="section-heading reveal">
+        <div>
+          <h2 id="projects-title">Independent <span class="headline-italic">projects.</span></h2>
+        </div>
+        <p class="section-intro">
+          Self-initiated engineering work beyond my professional experience, from identifying a workflow problem to building and testing a solution.
+        </p>
+      </div>
+
+      <article class="experience-card independent-project reveal" aria-labelledby="taskflow-title">
+        <div class="experience-topline">
+          <span class="company-monogram" aria-hidden="true">TF<span>.</span></span>
+          <div class="experience-company">
+            <h3 id="taskflow-title">TaskFlow V2 — Freelancer Workflow &amp; Task Management</h3>
+            <p>Independent full-stack portfolio project · December 2026</p>
+          </div>
+        </div>
+        <p class="experience-summary">
+          A focused workspace for freelancers and independent developers who need to organize client deliverables,
+          track deadlines and see what needs attention across projects. The problem hypothesis is still being validated.
+        </p>
+
+        <div class="tag-list" aria-label="Project technologies">
+          <span>React</span><span>JavaScript</span><span>Supabase Auth</span><span>PostgreSQL</span>
+          <span>Row-level security</span><span>Node.js</span><span>Playwright</span><span>Netlify</span>
+        </div>
+
+        <div class="case-grid">
+          <div class="case-detail">
+            <h4>Problem &amp; solution</h4>
+            <p>I designed a project and task workspace with priorities, due-today and overdue filters, and a three-stage task board to make client work easier to organize.</p>
+          </div>
+          <div class="case-detail">
+            <h4>Architecture</h4>
+            <p>React workspace with a Supabase Auth and PostgreSQL private-workspace implementation. Owner-scoped row-level security and database constraints separate accounts and protect ownership.</p>
+          </div>
+          <div class="case-detail">
+            <h4>Engineering validation</h4>
+            <p>80/80 Node tests passed in the unified local QA run. Separate browser and hosted fictional-account checks exercised CRUD, account isolation and persistence; export, deletion and recovery were tested in scoped local gates.</p>
+          </div>
+          <div class="case-detail">
+            <h4>Release scope</h4>
+            <p>The live public demo is disconnected from the database, uses fictional data, and resets edits. Real-user registration, hosted privacy operations and market-fit validation remain separate milestones.</p>
+          </div>
+        </div>
+
+        <div class="project-actions">
+          <a class="button button-primary" href="https://taskflow-v2-by-narendra.netlify.app/demo/" target="_blank" rel="noopener noreferrer">
+            Try interactive demo <span aria-hidden="true">↗</span><span class="sr-only"> (opens in new tab)</span>
+          </a>
+          <a class="button button-quiet" href="https://taskflow-v2-by-narendra.netlify.app/engineering/" target="_blank" rel="noopener noreferrer">
+            Engineering case study <span aria-hidden="true">↗</span><span class="sr-only"> (opens in new tab)</span>
+          </a>
+          <a class="button button-quiet" href="https://github.com/NarendraKoya999/taskflow" target="_blank" rel="noopener noreferrer">
+            Source code <span aria-hidden="true">↗</span><span class="sr-only"> (opens in new tab)</span>
+          </a>
+        </div>
+      </article>
     </section>
 
     <!-- SKILLS -->
